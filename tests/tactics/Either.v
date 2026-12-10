@@ -129,6 +129,33 @@ Goal forall x : R, exists n : nat, INR(n) > x.
     - Case 0 < x. (* Note that this also works although the literal case is x > 0 =) *)
 Abort.
 
+(** Test 9b: In a three-way Either, the hypothesis of every case is available
+             in the context, including the first case. *)
+Goal forall x : R, exists n : nat, INR(n) > x.
+    intro x.
+    Either x < 0, x = 0 or 0 < x.
+    - Case x < 0.
+      assert (x < 0) by assumption.
+      admit.
+    - Case x = 0.
+      assert (x = 0) by assumption.
+      admit.
+    - Case 0 < x.
+      assert (0 < x) by assumption.
+Abort.
+
+(** Test 9c: In a two-way Either, the hypothesis of each case is available
+             in the context. *)
+Goal forall x : R, exists n : nat, INR(n) > x.
+    intro x.
+    Either x <= 0 or 0 < x.
+    - Case x <= 0.
+      assert (x <= 0) by assumption.
+      admit.
+    - Case 0 < x.
+      assert (0 < x) by assumption.
+Abort.
+
 Waterproof Disable Automation RealsAndIntegers.
 
 (** Test 10: Without loading classical decidability, this shouldn't work *)

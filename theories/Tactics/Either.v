@@ -218,8 +218,9 @@ Ltac2 either_or_or_prop (t1:constr) (t2:constr) (t3:constr) :=
   match Control.case attempt with
     | Val _ =>
       let h2_id := Fresh.in_goal @_temp in
+	  let h3_id := Fresh.in_goal @H in
       let h_val := Control.hyp h1_id in
-      destruct $h_val as [_ | $h2_id];
+      destruct $h_val as [$h3_id | $h2_id];
       Control.focus 1 1 (fun () => apply (Case.unwrap $t1));
       Control.focus 2 2 (fun () =>
         let h2_val := Control.hyp h2_id in
