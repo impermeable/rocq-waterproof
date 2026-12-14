@@ -33,4 +33,4 @@ Waterproof Notation "ltac2:" x(tactic(6)) := x.
 (* Reverse escape hatch *)
 Ltac2 Notation "wp:" x(waterproof_tactic) := x.
 
-Waterproof Notation x(waterproof_tactic) ";" y(thunk(waterproof_tactic(6))) : waterproof_tactic(6) := x; y ().
+Waterproof Notation x(self) ";" y(thunk(waterproof_tactic(6))) : waterproof_tactic(6) := x; y ().
